@@ -216,7 +216,10 @@ class DashboardFragment :
 
     private fun initViews() = with(binding) {
         btnAddTransaction.setOnClickListener {
-            findNavController().navigate(R.id.action_dashboardFragment_to_addTransactionFragment)
+            val navController = findNavController()
+            if (navController.currentDestination?.id == R.id.dashboardFragment) {
+                navController.navigate(R.id.action_dashboardFragment_to_addTransactionFragment)
+            }
         }
 
         mainDashboardScrollView.setOnScrollChangeListener(
@@ -231,10 +234,12 @@ class DashboardFragment :
         )
 
         transactionAdapter.setOnItemClickListener {
+            val navController = findNavController()
+            if (navController.currentDestination?.id != R.id.dashboardFragment) return@setOnItemClickListener
             val bundle = Bundle().apply {
                 putSerializable("transaction", it)
             }
-            findNavController().navigate(
+            navController.navigate(
                 R.id.action_dashboardFragment_to_transactionDetailsFragment,
                 bundle
             )
